@@ -28,8 +28,7 @@ class IndentWriter:
         self.close()
 
     def __repr__(self) -> str:
-        raise NotImplementedError
-        return f"{self.__class__.__name__}({self._file}, {self._level_indent})"
+        return f"{self.__class__.__name__}({self._file=}, {self._level_indent=}, {self._indent_char=}, {self._closed=})"
 
     __str__     = None
     __eq__      = None
@@ -95,3 +94,4 @@ class IndentWriter:
     def flush(self):
         if not self._closed:
             self._file.flush()
+
