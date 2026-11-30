@@ -35,7 +35,7 @@ class IndentWriter:
         self._level_indent = level_indent
         self._closed = False
 
-    def __enter__(self)->IndentWriter:
+    def __enter__(self)->"IndentWriter":
         return self
 
     def __exit__(self, exc_type: object, exc_val: object, exc_tb: object) -> None:
@@ -56,7 +56,7 @@ class IndentWriter:
     __lt__      = None
     __le__      = None
 
-    def close(self)->IndentWriter:
+    def close(self)->"IndentWriter":
         """
         Closes the file and sets the IndentWriter instance to a closed state.
 
@@ -77,7 +77,7 @@ class IndentWriter:
         self._file = None
 
 
-    def indent(self, value: int = 1)->IndentWriter:
+    def indent(self, value: int = 1)->"IndentWriter":
         """
         Indent the indentation level
 
@@ -88,7 +88,7 @@ class IndentWriter:
         return self
 
 
-    def dedent(self, value: int = 1)->IndentWriter:
+    def dedent(self, value: int = 1)->"IndentWriter":
         """
             Dedent the indentation level
 
@@ -98,7 +98,7 @@ class IndentWriter:
         self._level_indent = max(0, self._level_indent - value)
         return self
 
-    def set_indent(self, value: int)->IndentWriter:
+    def set_indent(self, value: int)->"IndentWriter":
         """
             Set the indentation level
             Args:
@@ -119,7 +119,7 @@ class IndentWriter:
         """
         return self._level_indent
 
-    def write(self, s: str)->IndentWriter:
+    def write(self, s: str)->"IndentWriter":
         """
         Write a string to the IndentWriter instance.
         Args:
@@ -132,7 +132,7 @@ class IndentWriter:
         self._file.write(f"{self._indent_char*self._level_indent}{s}\n")
         return self
 
-    def write_line_empty(self,nb_line:int=1)->IndentWriter:
+    def write_line_empty(self,nb_line:int=1)->"IndentWriter":
         """
         Write an empty line to the IndentWriter instance.
         Args:
@@ -150,7 +150,7 @@ class IndentWriter:
             raise ValueError("Cannot write to closed file")
         return self
 
-    def write_line(self,nb_line:int=1)->IndentWriter:
+    def write_line(self,nb_line:int=1)->"IndentWriter":
         """
         Write a line to the IndentWriter instance.
         Args:
@@ -170,7 +170,7 @@ class IndentWriter:
             raise ValueError("Cannot write to closed file")
         return self
 
-    def write_multiline(self,paragraphe:str)->IndentWriter:
+    def write_multiline(self,paragraphe:str)->"IndentWriter":
         """
         Write a multi-line string to the IndentWriter instance.
         Args:
@@ -186,7 +186,7 @@ class IndentWriter:
                 self.write(line)
         return self
 
-    def flush(self)->IndentWriter:
+    def flush(self)->"IndentWriter":
         """
         Flush the IndentWriter instance.
         Returns:
