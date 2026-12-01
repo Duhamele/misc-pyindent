@@ -1,4 +1,5 @@
 name: python-cov.yml
+
 on:
   push:
   pull_request:
@@ -16,15 +17,19 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pytest pytest-cov
           pip install -e .
+          pip install pytest pytest-cov genbadge[coverage]
 
       - name: Run tests
         run: |
-          pytest --cov=pyindent --cov-report=xml
+          pytest --cov=pyindent --cov-report=xml --cov-report=term
 
-      - name: Upload coverage
-        uses: codecov/codecov-action@v5
+      - name: Generate coverage badge
+        run: |
+          genbadge coverage -i coverage.xml -o coverage.svg
+
+      - name: Upload badge
+        uses: actions/upload-artifact@v4
         with:
-          files: ./coverage.xml
-          fail_ci_if_error: true
+          name: coverage-badge
+          path: coverage.svg
