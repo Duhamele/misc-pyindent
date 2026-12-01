@@ -119,6 +119,26 @@ class IndentWriter:
         """
         return self._level_indent
 
+    def set_char_indent(self,char:str)->"IndentWriter":
+        """
+        Set the indentation char
+        Args:
+            char (str): Char to set indentation char.
+        Returns:
+            IndentWriter: The IndentWriter instance itself, allowing for method chaining.
+        """
+        self._indent_char = char
+        return self
+    def get_char_indent(self)->str:
+        """
+        Get the indentation char
+        Returns:
+            str: the indentation char.
+        """
+        return self._indent_char
+
+
+
     def write(self, s: str)->"IndentWriter":
         """
         Write a string to the IndentWriter instance.
