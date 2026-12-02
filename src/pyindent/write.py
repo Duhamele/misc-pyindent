@@ -28,8 +28,8 @@ class IndentWriter:
                 raise ValueError("Invalid mode")
         if level_indent < 0:
             raise ValueError("Invalid level indent")
-        if indent_char == "":
-            raise ValueError("Invalid indent_char")
+        if not self._valid_indent_char(indent_char):
+            raise ValueError("Invalid indent_char")#?
         self._file = open(filename, mode)
         self._indent_char = indent_char
         self._level_indent = level_indent
@@ -127,6 +127,8 @@ class IndentWriter:
         Returns:
             IndentWriter: The IndentWriter instance itself, allowing for method chaining.
         """
+        if not self._valid_indent_char(char):
+            raise ValueError("Invalid indentation char")
         self._indent_char = char
         return self
     def get_char_indent(self)->str:
@@ -204,6 +206,8 @@ class IndentWriter:
             paragraphe=paragraphe.split("\n")
             for line in paragraphe:
                 self.write(line)
+        else:
+            raise ValueError("Cannot write to closed file")
         return self
 
     def flush(self)->"IndentWriter":
@@ -215,4 +219,6 @@ class IndentWriter:
         if not self._closed:
             self._file.flush()
         return self
-
+    @staticmethod
+    def _valid_indent_char(char:str)->bool:
+        return not char.find("\n")
