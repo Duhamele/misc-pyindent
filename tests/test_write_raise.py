@@ -3,7 +3,7 @@ import pytest
 from pyindent import IndentWriter
 
 def test_write_raise():
-    with IndentWriter("__raise__.txt") as writer:
+    with IndentWriter(".generated/__raise__.txt") as writer:
         with pytest.raises(ValueError):
             writer.write_line(-1)
         with pytest.raises(ValueError):

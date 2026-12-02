@@ -221,4 +221,4 @@ class IndentWriter:
         return self
     @staticmethod
     def _valid_indent_char(char:str)->bool:
-        return not char.find("\n")
+        return char.find("\n")==-1
